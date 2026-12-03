@@ -952,3 +952,25 @@ alter table polls alter column event_id set not null;
 alter table polls alter column session_id drop not null;
 create index if not exists polls_event_id_idx on polls (event_id);
 
+-- ============================================================
+-- DOOR REGISTRATION (migration 0032, folded in for fresh installs)
+-- ============================================================
+-- Staff register guests at the point of entry. registration_mode 'door_only'
+-- refuses public and VIP registration. Door guests are tagged source='door'
+-- with their location, the staff member, a normalised phone (unique per event,
+-- the duplicate guard) and a client request id (a retry is a no-op).
+alter table events add column if not exists registration_mode text not null default 'open'
+  check (registration_mode in ('open', 'door_only'));
+alter table events add column if not exists door_locations jsonb not null default '[]'::jsonb;
+alter table registrations add column if not exists source text not null default 'online'
+  check (source in ('online', 'door'));
+alter table registrations add column if not exists door_location text;
+alter table registrations add column if not exists registered_by_id uuid references users(id) on delete set null;
+alter table registrations add column if not exists door_phone_key text;
+alter table registrations add column if not exists door_request_id uuid;
+create unique index if not exists registrations_event_door_phone_key
+  on registrations (event_id, door_phone_key);
+create unique index if not exists registrations_event_door_request_key
+  on registrations (event_id, door_request_id);
+create index if not exists registrations_event_source_idx
+  on registrations (event_id, source, door_location);

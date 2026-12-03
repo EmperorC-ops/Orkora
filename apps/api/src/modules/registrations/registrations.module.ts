@@ -3,12 +3,14 @@ import { ConfigModule } from '@nestjs/config';
 import { NotificationsModule } from '../notifications/notifications.module';
 import {
   CheckinController,
+  DoorRegistrationsController,
   MeRegistrationsController,
   OrganizerRegistrationsController,
   OrgRegistrationsController,
   PublicRegistrationsController,
   TicketsController,
 } from './registrations.controller';
+import { DoorRegistrationsService } from './door-registrations.service';
 import { RegistrationsService } from './registrations.service';
 import { TicketSigner } from './ticket-signer';
 
@@ -21,8 +23,9 @@ import { TicketSigner } from './ticket-signer';
     OrganizerRegistrationsController,
     OrgRegistrationsController,
     CheckinController,
+    DoorRegistrationsController,
   ],
-  providers: [RegistrationsService, TicketSigner],
+  providers: [RegistrationsService, DoorRegistrationsService, TicketSigner],
   exports: [RegistrationsService, TicketSigner],
 })
 export class RegistrationsModule {}

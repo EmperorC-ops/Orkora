@@ -56,6 +56,8 @@ interface PublicEventLite {
   tiers: PublicTier[];
   registrationFields?: RegistrationField[];
   registrationIntroHidden?: boolean;
+  // 'door_only': registration happens in person at the venue, not online.
+  registrationMode?: 'open' | 'door_only';
   // The platform fee the attendee would pay, resolved by the server. Present
   // only when the fee is live and this event carries one. flatByCurrency gives
   // the flat per-ticket amount in each tier currency's minor units.
@@ -341,6 +343,29 @@ export default function RegisterPage() {
       <Wrapper>
         <div className="rounded-2xl border border-surface-border bg-surface/40 p-10 text-center text-sm text-ink-secondary">
           Loading event...
+        </div>
+      </Wrapper>
+    );
+  }
+
+  if (event.registrationMode === 'door_only') {
+    return (
+      <Wrapper>
+        <Link
+          href={`/e/${event.code}`}
+          className="mb-8 inline-flex items-center gap-2 text-sm text-ink-secondary transition hover:text-ink-primary"
+        >
+          <ArrowLeft className="h-4 w-4" /> Back to event
+        </Link>
+        <div className="rounded-2xl border border-surface-border bg-surface/40 p-10 text-center">
+          <h1 className="text-2xl font-semibold tracking-tight text-ink-primary">{event.title}</h1>
+          <p className="mt-3 text-base font-semibold text-ink-primary">
+            You register in person at the venue.
+          </p>
+          <p className="mt-2 text-sm text-ink-secondary">
+            There is nothing to sign up for online. Come to your nearest location on the day and
+            our team will register you at the entrance.
+          </p>
         </div>
       </Wrapper>
     );

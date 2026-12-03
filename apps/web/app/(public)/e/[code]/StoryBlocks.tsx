@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { Route } from 'next';
 import type { StoryBlock, CastPerson } from '@/lib/story';
 import { ticketingState } from '@/lib/events';
 import Moodboard from './Moodboard';
@@ -193,7 +194,7 @@ function HeroBlock({
         </span>
       ) : (
         <Link
-          href={registerHref}
+          href={registerHref as Route}
           className="inline-flex items-center rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-slate-900 shadow transition hover:bg-white/90"
         >
           {data.ctaPrimaryText || 'Get tickets'}
@@ -474,7 +475,7 @@ function TicketsBlock({
                   <p className="text-xs text-ink-muted">{soldOut ? 'Sold out' : `${remaining} remaining`}</p>
                 ) : null}
                 <Link
-                  href={soldOut ? registerHref : `${registerHref}?tier=${tier.id}`}
+                  href={(soldOut ? registerHref : `${registerHref}?tier=${tier.id}`) as Route}
                   aria-disabled={soldOut}
                   className={`mt-auto inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold transition ${
                     soldOut ? 'cursor-not-allowed bg-surface-raised text-ink-muted' : 'text-white hover:opacity-90'

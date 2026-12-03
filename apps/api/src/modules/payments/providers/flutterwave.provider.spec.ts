@@ -154,7 +154,7 @@ describe('FlutterwaveProvider.createCheckoutSession split', () => {
     });
     const body = sentBody(fetchSpy);
     expect(body.amount).toBe(20000);
-    expect((body.subaccounts as Array<{ transaction_charge: number }>)[0].transaction_charge).toBe(600);
+    expect((body.subaccounts as Array<{ transaction_charge: number }>)[0]!.transaction_charge).toBe(600);
   });
 
   it('omits subaccounts entirely when no split is requested', async () => {

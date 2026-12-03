@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import type { Route } from 'next';
 import { notFound } from 'next/navigation';
 import { getBrand, type BrandEvent } from '@/lib/brand';
 
@@ -19,8 +20,8 @@ export async function generateMetadata({
   };
 }
 
-function eventHref(code: string): string {
-  return `/e/${encodeURIComponent(code)}?source=brand_home`;
+function eventHref(code: string): Route {
+  return `/e/${encodeURIComponent(code)}?source=brand_home` as Route;
 }
 
 function formatDate(iso: string, tz: string): string {

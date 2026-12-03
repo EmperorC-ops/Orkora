@@ -16,6 +16,7 @@
 
 import { Injectable, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma/prisma.service';
+import { isPlaceholderEmail } from '../../common/door-registration';
 
 export interface Recipient {
   email: string;
@@ -97,7 +98,8 @@ export class AudienceMaterialiser {
         },
       });
       return regs
-        .filter((r) => r.user !== null)
+        // Door guests who gave no email have a placeholder address; skip them.
+        .filter((r) => r.user !== null && !isPlaceholderEmail(r.user.email))
         .map((r) => ({
           email: r.user!.email,
           name: r.user!.fullName,

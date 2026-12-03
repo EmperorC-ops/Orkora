@@ -11,10 +11,11 @@
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf .next .turbo",
     "brand:generate": "node scripts/generate-brand-assets.mjs",
-    "test": "node scripts/test-safe-redirect.mjs && node scripts/test-month-buckets.mjs && node scripts/test-scanner.mjs",
+    "test": "node scripts/test-safe-redirect.mjs && node scripts/test-month-buckets.mjs && node scripts/test-scanner.mjs && node scripts/test-door-queue.mjs",
     "test:redirect": "node scripts/test-safe-redirect.mjs",
     "test:months": "node scripts/test-month-buckets.mjs",
-    "test:scanner": "node scripts/test-scanner.mjs"
+    "test:scanner": "node scripts/test-scanner.mjs",
+    "test:door": "node scripts/test-door-queue.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.4",

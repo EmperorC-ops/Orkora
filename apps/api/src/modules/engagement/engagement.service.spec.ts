@@ -369,14 +369,14 @@ describe('EngagementService anonymous questions', () => {
 
   it('shows an anonymous question with no name or avatar', async () => {
     const { svc } = makeQaService([row('q1', true)]);
-    const [q] = await svc.listQuestions('e1');
+    const q = (await svc.listQuestions('e1'))[0]!;
     expect(q.anonymous).toBe(true);
     expect(q.user).toEqual({ fullName: 'Anonymous', avatarUrl: null });
   });
 
   it('still shows the redacted name on an attributed question', async () => {
     const { svc } = makeQaService([row('q2', false)]);
-    const [q] = await svc.listQuestions('e1');
+    const q = (await svc.listQuestions('e1'))[0]!;
     expect(q.anonymous).toBe(false);
     expect(q.user.fullName).toBe('Ada O.');
   });

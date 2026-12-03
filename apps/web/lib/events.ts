@@ -158,6 +158,8 @@ export interface EventDetail extends OrganizerEventSummary {
   storyPublishedAt?: string | null;
   registrationFields?: RegistrationField[];
   registrationIntroHidden?: boolean;
+  // 'door_only': guests are registered in person by staff, never online.
+  registrationMode?: 'open' | 'door_only';
   // The event's VIP express link token, if one has been generated. Secret;
   // only ever returned on the organizer read, never on public reads.
   vipToken?: string | null;

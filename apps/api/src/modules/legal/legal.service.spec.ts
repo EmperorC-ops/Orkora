@@ -79,7 +79,7 @@ describe('LegalService.accept', () => {
       { source: 'signup', ip: '1.2.3.4', userAgent: 'test-agent' },
     );
     expect(executed).toHaveLength(2);
-    expect(executed[0].slice(1)).toEqual(['u1', null, 'terms', V.terms, 'signup', '1.2.3.4', 'test-agent']);
+    expect(executed[0]!.slice(1)).toEqual(['u1', null, 'terms', V.terms, 'signup', '1.2.3.4', 'test-agent']);
   });
 
   it('refuses an out-of-date version', async () => {
@@ -106,7 +106,7 @@ describe('LegalService.accept', () => {
       source: 'org_create',
     });
     expect(executed).toHaveLength(1);
-    expect(executed[0].slice(1, 6)).toEqual(['u1', 'o1', 'organizer', V.organizer, 'org_create']);
+    expect(executed[0]!.slice(1, 6)).toEqual(['u1', 'o1', 'organizer', V.organizer, 'org_create']);
   });
 
   it('requires an organization for the Organizer Agreement', async () => {

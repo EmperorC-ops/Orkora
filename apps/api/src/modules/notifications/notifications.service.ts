@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { EMAIL_PROVIDER, SMS_PROVIDER, type EmailProvider, type SmsProvider } from './tokens';
+import { isPlaceholderEmail } from '../../common/door-registration';
 import {
   otpEmailTemplate,
   inviteEmailTemplate,
@@ -18,9 +19,20 @@ export class NotificationsService {
     @Inject(SMS_PROVIDER) private readonly sms: SmsProvider,
   ) {}
 
+  /**
+   * Single exit for every email. Door registration gives guests with no email a
+   * placeholder address on a reserved domain (see common/door-registration).
+   * Nothing may ever be sent to one, whichever path built the message, so the
+   * guard lives here, below every template, rather than in each caller.
+   */
+  private async deliver(msg: Parameters<EmailProvider['send']>[0]): Promise<void> {
+    if (isPlaceholderEmail(msg.to)) return;
+    await this.email.send(msg);
+  }
+
   async sendOtpEmail(to: string, code: string): Promise<void> {
     const { subject, html, text } = otpEmailTemplate(code);
-    await this.email.send({ to, subject, html, text });
+    await this.deliver({ to, subject, html, text });
   }
 
   async sendOtpSms(to: string, code: string): Promise<void> {
@@ -32,7 +44,7 @@ export class NotificationsService {
 
   async sendInviteEmail(to: string, orgName: string, acceptUrl: string): Promise<void> {
     const { subject, html, text } = inviteEmailTemplate(orgName, acceptUrl);
-    await this.email.send({ to, subject, html, text });
+    await this.deliver({ to, subject, html, text });
   }
 
   /**
@@ -43,7 +55,7 @@ export class NotificationsService {
    */
   async sendSignupCollisionNotice(to: string): Promise<void> {
     const { subject, html, text } = signupCollisionNoticeTemplate();
-    await this.email.send({ to, subject, html, text });
+    await this.deliver({ to, subject, html, text });
   }
 
   async sendTicketConfirmationEmail(
@@ -57,7 +69,7 @@ export class NotificationsService {
     },
   ): Promise<void> {
     const { subject, html, text } = ticketConfirmationTemplate(input);
-    await this.email.send({ to, subject, html, text });
+    await this.deliver({ to, subject, html, text });
   }
 
   /**
@@ -78,7 +90,7 @@ export class NotificationsService {
     },
   ): Promise<void> {
     const { subject, html, text } = receiptTemplate(input);
-    await this.email.send({ to, subject, html, text });
+    await this.deliver({ to, subject, html, text });
   }
 
   /**
@@ -100,6 +112,6 @@ export class NotificationsService {
     },
   ): Promise<void> {
     const { subject, html, text } = refundTemplate(input);
-    await this.email.send({ to, subject, html, text });
+    await this.deliver({ to, subject, html, text });
   }
 }

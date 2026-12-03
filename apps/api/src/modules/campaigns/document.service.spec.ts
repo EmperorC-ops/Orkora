@@ -44,7 +44,7 @@ describe('campaign document download redirect', () => {
     const url = await svc.documentRedirect(CID, 'abcdefghijklmnopqrstuv');
     expect(url).toBe(DOC);
     expect(executed).toHaveLength(1);
-    expect(executed[0].slice(1)).toEqual([CID, 'abcdefghijklmnopqrstuv']);
+    expect(executed[0]!.slice(1)).toEqual([CID, 'abcdefghijklmnopqrstuv']);
   });
 
   it('still redirects but does not count a malformed key', async () => {

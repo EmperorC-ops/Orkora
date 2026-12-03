@@ -73,6 +73,7 @@ describe('AuthService.signupRequest non-enumeration', () => {
     );
     expect(otp.send).toHaveBeenCalledWith(
       expect.objectContaining({ channel: 'email', purpose: 'signup' }),
+      expect.any(Object),
     );
     expect(notifications.sendSignupCollisionNotice).not.toHaveBeenCalled();
   });
@@ -97,6 +98,7 @@ describe('AuthService.signupRequest non-enumeration', () => {
     expect(prisma.user.create).not.toHaveBeenCalled();
     expect(otp.send).toHaveBeenCalledWith(
       expect.objectContaining({ purpose: 'signup' }),
+      expect.any(Object),
     );
     expect(notifications.sendSignupCollisionNotice).not.toHaveBeenCalled();
   });

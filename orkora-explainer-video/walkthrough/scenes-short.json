@@ -1,0 +1,124 @@
+{
+ "audio": "audio/short.mp3",
+ "size": [
+  1080,
+  1920
+ ],
+ "output": "orkora-walkthrough-short-vertical.mp4",
+ "scenes": [
+  {
+   "id": "b01",
+   "kind": "phone",
+   "caption": "Your event, beautifully.",
+   "narration": "Your event deserves more than a form and a spreadsheet.",
+   "audio": [
+    0,
+    3.42
+   ],
+   "frame": "frames/w-story-phone.png"
+  },
+  {
+   "id": "b02",
+   "kind": "phone",
+   "caption": "Register in a minute.",
+   "narration": "Guests register in a minute,",
+   "audio": [
+    3.42,
+    5.45
+   ],
+   "frame": "../pipeline/frames/15-questions-phone.png"
+  },
+  {
+   "id": "b03",
+   "kind": "phone",
+   "caption": "Ticket instantly.",
+   "narration": "get their ticket instantly,",
+   "audio": [
+    5.45,
+    7.14
+   ],
+   "frame": "../pipeline/frames/16-ticket-phone.png"
+  },
+  {
+   "id": "b04",
+   "kind": "desktop",
+   "caption": "Scan and walk in.",
+   "narration": "and walk straight in with one scan.",
+   "audio": [
+    7.14,
+    9.69
+   ],
+   "frame": "frames/w-checkin.png"
+  },
+  {
+   "id": "b05",
+   "kind": "phone",
+   "caption": "Vote live.",
+   "narration": "Inside, their ticket opens the live room. They vote,",
+   "audio": [
+    9.69,
+    12.97
+   ],
+   "frame": "frames/w-live-poll.png"
+  },
+  {
+   "id": "b06",
+   "kind": "phone",
+   "caption": "Ask anonymously.",
+   "narration": "ask questions, even anonymously,",
+   "audio": [
+    12.97,
+    15.2
+   ],
+   "frame": "frames/w-live-qa.png"
+  },
+  {
+   "id": "b07",
+   "kind": "phone",
+   "caption": "One tap, every phone.",
+   "narration": "and get your slides on their phone the moment you share them.",
+   "audio": [
+    15.2,
+    19.89
+   ],
+   "frame": "frames/w-live-spotlight.png"
+  },
+  {
+   "id": "b08",
+   "kind": "phone",
+   "caption": "Watch it again.",
+   "narration": "Afterwards, they watch the talks again,",
+   "audio": [
+    19.89,
+    22.48
+   ],
+   "frame": "frames/w-watch.png"
+  },
+  {
+   "id": "b09",
+   "kind": "phone",
+   "caption": "Never miss the next one.",
+   "narration": "and follow you for the next one.",
+   "audio": [
+    22.48,
+    24.54
+   ],
+   "frame": "frames/w-brand-follow-phone.png"
+  },
+  {
+   "id": "b10",
+   "kind": "end",
+   "caption": "",
+   "narration": "Orkora. Every gathering, beginning to end. Free events are always free.",
+   "audio": [
+    24.54,
+    30.85
+   ],
+   "card": {
+    "title": "Orkora",
+    "subtitle": "Every gathering, beginning to end.",
+    "line": "Free events are always free.  orkora.events"
+   }
+  }
+ ]
+}

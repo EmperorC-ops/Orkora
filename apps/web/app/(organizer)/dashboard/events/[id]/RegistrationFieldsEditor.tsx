@@ -121,7 +121,11 @@ export default function RegistrationFieldsEditor({
       const j = i + dir;
       if (j < 0 || j >= ds.length) return ds;
       const copy = [...ds];
-      [copy[i], copy[j]] = [copy[j], copy[i]];
+      const a = copy[i];
+      const b = copy[j];
+      if (a === undefined || b === undefined) return ds;
+      copy[i] = b;
+      copy[j] = a;
       return copy;
     });
   }
