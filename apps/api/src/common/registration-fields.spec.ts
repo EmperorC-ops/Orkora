@@ -30,7 +30,7 @@ describe('RegistrationFormSchema', () => {
 
   it('accepts an info note and a conditional showIf referencing an existing field', () => {
     const parsed = RegistrationFormSchema.safeParse([
-      { id: 'mentor', label: 'Join mentorship?', type: 'select', options: ['Yes', 'No'] },
+      { id: 'mentor', label: 'Join mentorship?', type: 'select', required: false, options: ['Yes', 'No'] },
       {
         id: 'link',
         label: 'Join the WhatsApp group: https://chat.whatsapp.com/abc',
@@ -89,7 +89,7 @@ describe('validateResponsesAgainstFields', () => {
 
   it('does not require a hidden conditional field and drops its answer', () => {
     const conditional: RegistrationField[] = [
-      { id: 'mentor', label: 'Join mentorship?', type: 'select', options: ['Yes', 'No'] },
+      { id: 'mentor', label: 'Join mentorship?', type: 'select', required: false, options: ['Yes', 'No'] },
       {
         id: 'whatsapp',
         label: 'WhatsApp number',
@@ -115,7 +115,7 @@ describe('validateResponsesAgainstFields', () => {
 
   it('treats info notes as answerless (never required, never stored)', () => {
     const withInfo: RegistrationField[] = [
-      { id: 'note', label: 'Read this', type: 'info' },
+      { id: 'note', label: 'Read this', type: 'info', required: false },
     ];
     const r = validateResponsesAgainstFields(withInfo, { note: 'anything' });
     expect(r.ok).toBe(true);
@@ -127,6 +127,7 @@ describe('validateResponsesAgainstFields', () => {
       id: 'x',
       label: 'x',
       type: 'info',
+      required: false,
       showIf,
     });
     expect(isFieldVisible(f({ fieldId: 'q', equals: 'Yes' }), { q: 'Yes' })).toBe(true);

@@ -6,6 +6,7 @@ import {
   HttpCode,
   Param,
   Post,
+  Put,
   Query,
   Req,
   UseGuards,
@@ -27,6 +28,8 @@ import {
   RegistrationListQueryDto,
   VipRegisterDto,
 } from './dto/registration.dto';
+import { DoorConfigDto, DoorRecentQueryDto, DoorRegisterDto } from './dto/door-registration.dto';
+import { DoorRegistrationsService } from './door-registrations.service';
 import { RegistrationsService } from './registrations.service';
 
 /**
@@ -278,5 +281,78 @@ export class CheckinController {
   @Roles('staff')
   stats(@Param('orgId') orgId: string, @Param('eventId') eventId: string) {
     return this.service.getCheckinStats(orgId, eventId);
+  }
+}
+
+/**
+ * Door registration: staff register guests at the point of entry (see
+ * DOOR_REGISTRATION.md). Staff-level for the screen itself; changing the
+ * event's mode and locations needs organizer. Every route is scoped to the org
+ * in the path by RolesGuard, and the service re-checks the event belongs to it.
+ */
+@ApiTags('door-registration')
+@ApiBearerAuth()
+@UseGuards(AuthGuard('jwt'), RolesGuard)
+@Controller('organizations/:orgId/events/:eventId/door')
+export class DoorRegistrationsController {
+  constructor(private readonly door: DoorRegistrationsService) {}
+
+  // Many staff share one venue network, so the cap is generous. The service
+  // makes retries safe (requestId) and blocks duplicate households (phone).
+  @Throttle({ default: { ttl: 60_000, limit: 300 } })
+  @Post('registrations')
+  @HttpCode(201)
+  @Roles('staff')
+  register(
+    @Param('orgId') orgId: string,
+    @Param('eventId') eventId: string,
+    @Body() dto: DoorRegisterDto,
+    @CurrentUser() user: AuthUser,
+  ) {
+    return this.door.register(orgId, eventId, user.userId, dto);
+  }
+
+  @Get('registrations')
+  @Roles('staff')
+  recent(
+    @Param('orgId') orgId: string,
+    @Param('eventId') eventId: string,
+    @Query() query: DoorRecentQueryDto,
+  ) {
+    return this.door.recent(orgId, eventId, query);
+  }
+
+  // Undo an entry made by mistake. Frees the phone number and the seat.
+  @Post('registrations/:registrationId/cancel')
+  @HttpCode(200)
+  @Roles('staff')
+  cancel(
+    @Param('orgId') orgId: string,
+    @Param('eventId') eventId: string,
+    @Param('registrationId') registrationId: string,
+  ) {
+    return this.door.cancel(orgId, eventId, registrationId);
+  }
+
+  @Get('summary')
+  @Roles('staff')
+  summary(@Param('orgId') orgId: string, @Param('eventId') eventId: string) {
+    return this.door.summary(orgId, eventId);
+  }
+
+  @Get('config')
+  @Roles('staff')
+  getConfig(@Param('orgId') orgId: string, @Param('eventId') eventId: string) {
+    return this.door.getConfig(orgId, eventId);
+  }
+
+  @Put('config')
+  @Roles('organizer')
+  updateConfig(
+    @Param('orgId') orgId: string,
+    @Param('eventId') eventId: string,
+    @Body() dto: DoorConfigDto,
+  ) {
+    return this.door.updateConfig(orgId, eventId, dto);
   }
 }

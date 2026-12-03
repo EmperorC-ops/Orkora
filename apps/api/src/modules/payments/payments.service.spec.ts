@@ -64,6 +64,10 @@ function makeService(prisma: ReturnType<typeof makePrismaMock>, refund: jest.Moc
     SIGNER,
     audit as unknown as AuditService,
     {} as never,
+    {
+      assertReadyForProvider: jest.fn().mockResolvedValue(undefined),
+      getReadyAccountRef: jest.fn().mockResolvedValue(null),
+    } as never,
   );
   return { svc, audit, registry };
 }
@@ -265,6 +269,10 @@ function makeSettleService(opts: {
     {} as never,
     audit as unknown as AuditService,
     {} as never,
+    {
+      assertReadyForProvider: jest.fn().mockResolvedValue(undefined),
+      getReadyAccountRef: jest.fn().mockResolvedValue(null),
+    } as never,
   );
   return { svc, prisma, provider, registry };
 }
@@ -434,6 +442,10 @@ describe('PaymentsService.createCheckoutForOrder provider resolution', () => {
       {} as never,
       { record: jest.fn() } as unknown as AuditService,
       preferences as unknown as never,
+      {
+      assertReadyForProvider: jest.fn().mockResolvedValue(undefined),
+      getReadyAccountRef: jest.fn().mockResolvedValue(null),
+    } as never,
     );
 
     const out = await svc.createCheckoutForOrder('o1');
@@ -466,6 +478,10 @@ describe('PaymentsService.createCheckoutForOrder provider resolution', () => {
       {} as never,
       { record: jest.fn() } as unknown as AuditService,
       preferences as unknown as never,
+      {
+      assertReadyForProvider: jest.fn().mockResolvedValue(undefined),
+      getReadyAccountRef: jest.fn().mockResolvedValue(null),
+    } as never,
     );
     await expect(svc.createCheckoutForOrder('o1')).rejects.toBeInstanceOf(BadRequestException);
   });
@@ -489,6 +505,10 @@ describe('PaymentsService.reconcilePendingPayments', () => {
       {} as never,
       { record: jest.fn() } as unknown as AuditService,
       {} as never,
+      {
+      assertReadyForProvider: jest.fn().mockResolvedValue(undefined),
+      getReadyAccountRef: jest.fn().mockResolvedValue(null),
+    } as never,
     );
     return { svc };
   }
@@ -554,6 +574,10 @@ describe('PaymentsService.releaseStaleHolds (verify-before-fail)', () => {
       {} as never,
       { record: jest.fn() } as unknown as AuditService,
       {} as never,
+      {
+      assertReadyForProvider: jest.fn().mockResolvedValue(undefined),
+      getReadyAccountRef: jest.fn().mockResolvedValue(null),
+    } as never,
     );
     return { svc };
   }
@@ -616,6 +640,10 @@ describe('PaymentsService.reconcileRefunds', () => {
       {} as never,
       { record: jest.fn() } as unknown as AuditService,
       {} as never,
+      {
+      assertReadyForProvider: jest.fn().mockResolvedValue(undefined),
+      getReadyAccountRef: jest.fn().mockResolvedValue(null),
+    } as never,
     );
     return { svc };
   }
@@ -707,6 +735,10 @@ describe('PaymentsService.recheckRefund', () => {
       {} as never,
       audit as unknown as AuditService,
       {} as never,
+      {
+      assertReadyForProvider: jest.fn().mockResolvedValue(undefined),
+      getReadyAccountRef: jest.fn().mockResolvedValue(null),
+    } as never,
     );
     return { svc, audit };
   }
@@ -841,6 +873,10 @@ describe('PaymentsService.markOrderRefunded', () => {
       {} as never,
       audit as unknown as AuditService,
       {} as never,
+      {
+      assertReadyForProvider: jest.fn().mockResolvedValue(undefined),
+      getReadyAccountRef: jest.fn().mockResolvedValue(null),
+    } as never,
     );
     return { svc, prisma, sendRefundEmail, ticketUpdateMany, audit };
   }

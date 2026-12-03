@@ -25,9 +25,9 @@ export function redactDisplayName(name: string | null | undefined): string | nul
   if (!name) return null;
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return null;
-  if (parts.length === 1) return parts[0];
-  const last = parts[parts.length - 1];
-  return `${parts[0]} ${last[0].toUpperCase()}.`;
+  if (parts.length === 1) return parts[0] ?? null;
+  const last = parts[parts.length - 1] ?? '';
+  return `${parts[0]} ${(last[0] ?? '').toUpperCase()}.`;
 }
 
 /** Shown in place of the author's name on an anonymous Q&A question. */

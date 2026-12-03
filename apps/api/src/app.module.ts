@@ -72,7 +72,7 @@ import { OutboundModule } from './common/outbound/outbound.module';
         // only rewrites the logged `url` string.
         serializers: {
           req: stdSerializers.wrapRequestSerializer((req) => {
-            req.url = scrubCredentialUrl(req.url);
+            req.url = scrubCredentialUrl(req.url) ?? req.url;
             return req;
           }),
         },

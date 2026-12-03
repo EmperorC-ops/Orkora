@@ -1,0 +1,255 @@
+{
+ "audio": "audio/long.mp3",
+ "size": [
+  1920,
+  1080
+ ],
+ "output": "orkora-walkthrough-3min.mp4",
+ "scenes": [
+  {
+   "id": "a01",
+   "kind": "card",
+   "caption": "",
+   "narration": "Every gathering is a story. People find out about it, decide to come, show up, take part, and carry something home. Orkora is built around that whole story, not just the ticket.",
+   "audio": [
+    0,
+    15.4
+   ],
+   "card": {
+    "title": "Every gathering is a story.",
+    "bg": "../pipeline/frames/13-public-page.png"
+   }
+  },
+  {
+   "id": "a02",
+   "kind": "desktop",
+   "caption": "Meet Chidinma.",
+   "narration": "Meet Chidinma. She is a designer in Lagos, and a friend has just sent her a link to the Lagos Creators Summit.",
+   "audio": [
+    15.4,
+    23.96
+   ],
+   "frame": "../pipeline/frames/18-story-hero.png"
+  },
+  {
+   "id": "a03",
+   "kind": "desktop",
+   "caption": "The event sells itself.",
+   "narration": "The page does the selling. Who is speaking, how the day runs, what is included. It reads like a magazine, because the organiser built it in minutes with Story Mode.",
+   "audio": [
+    23.96,
+    36.26
+   ],
+   "frame": "../pipeline/frames/19-story-scroll.png"
+  },
+  {
+   "id": "a04",
+   "kind": "phone",
+   "caption": "Register in under a minute.",
+   "narration": "Chidinma picks a ticket, adds her name and email, and answers the two questions the organiser cares about. No account to create, no app to install.",
+   "audio": [
+    36.26,
+    47.61
+   ],
+   "frame": "../pipeline/frames/15-questions-phone.png"
+  },
+  {
+   "id": "a05",
+   "kind": "phone",
+   "caption": "Her ticket, instantly.",
+   "narration": "Her ticket arrives straight away, on her phone and in her inbox, with a QR code for the door.",
+   "audio": [
+    47.61,
+    54.54
+   ],
+   "frame": "../pipeline/frames/16-ticket-phone.png"
+  },
+  {
+   "id": "a06",
+   "kind": "phone",
+   "caption": "\"I'm going.\"",
+   "narration": "And a card she can share. Her friends see it, and some of them register too. That is how one guest becomes five.",
+   "audio": [
+    54.54,
+    63.8
+   ],
+   "frame": "frames/w-share-card.png"
+  },
+  {
+   "id": "a07",
+   "kind": "desktop",
+   "caption": "Meanwhile, the organiser watches it grow.",
+   "narration": "Behind the scenes, the organiser sees every sign-up as it happens, with the answers people gave, ready to export.",
+   "audio": [
+    63.8,
+    72.55
+   ],
+   "frame": "../pipeline/frames/24-registrations.png"
+  },
+  {
+   "id": "a08",
+   "kind": "card",
+   "caption": "",
+   "narration": "Saturday morning.",
+   "audio": [
+    72.55,
+    74.49
+   ],
+   "card": {
+    "title": "Saturday morning.",
+    "bg": "../pipeline/frames/18-story-hero.png"
+   }
+  },
+  {
+   "id": "a09",
+   "kind": "desktop",
+   "caption": "Scan and walk in.",
+   "narration": "At the door, a volunteer scans her code with an ordinary phone. Green tick. She is in. No printed lists, no queue.",
+   "audio": [
+    74.49,
+    84.7
+   ],
+   "frame": "frames/w-checkin.png"
+  },
+  {
+   "id": "a10",
+   "kind": "phone",
+   "caption": "The event, in her pocket.",
+   "narration": "Inside, her ticket opens the live room. No login, no download. The programme, the conversation and the stage, all on her phone.",
+   "audio": [
+    84.7,
+    96.4
+   ],
+   "frame": "frames/w-live-room.png"
+  },
+  {
+   "id": "a11",
+   "kind": "phone",
+   "caption": "Vote in real time.",
+   "narration": "The host asks the room a question. Four hundred phones answer, and the results appear on screen as people vote.",
+   "audio": [
+    96.4,
+    104.46
+   ],
+   "frame": "frames/w-live-poll.png"
+  },
+  {
+   "id": "a12",
+   "kind": "phone",
+   "caption": "Ask without raising a hand.",
+   "narration": "Chidinma has a question she would never ask into a microphone. She types it, ticks anonymous, and others upvote it to the top.",
+   "audio": [
+    104.46,
+    113.86
+   ],
+   "frame": "frames/w-live-qa.png"
+  },
+  {
+   "id": "a13",
+   "kind": "desktop",
+   "caption": "The host stays in control.",
+   "narration": "The host sees the best questions rise, picks which ones go on screen, and keeps the chat friendly.",
+   "audio": [
+    113.86,
+    121.24
+   ],
+   "frame": "frames/w-live-control-qa.png"
+  },
+  {
+   "id": "a14",
+   "kind": "phone",
+   "caption": "One tap, every phone.",
+   "narration": "When the speaker mentions her slides, the host pushes the link to every phone in the room at once.",
+   "audio": [
+    121.24,
+    127.76
+   ],
+   "frame": "frames/w-live-spotlight.png"
+  },
+  {
+   "id": "a15",
+   "kind": "card",
+   "caption": "",
+   "narration": "The lights go down. But the conversation does not have to.",
+   "audio": [
+    127.76,
+    132.41
+   ],
+   "card": {
+    "title": "The lights go down.",
+    "subtitle": "The conversation doesn't.",
+    "bg": "../pipeline/frames/19b-story-agenda.png"
+   }
+  },
+  {
+   "id": "a16",
+   "kind": "phone",
+   "caption": "Hear from every guest.",
+   "narration": "Before she leaves, Chidinma rates the day. The organiser gets honest feedback from the whole room, not just the loudest voices.",
+   "audio": [
+    132.41,
+    142.12
+   ],
+   "frame": "frames/w-feedback.png"
+  },
+  {
+   "id": "a17",
+   "kind": "phone",
+   "caption": "Watch it again.",
+   "narration": "The next week, the talks are waiting for her on demand, so the people who could not make it still get the day.",
+   "audio": [
+    142.12,
+    149.57
+   ],
+   "frame": "frames/w-watch.png"
+  },
+  {
+   "id": "a18",
+   "kind": "desktop",
+   "caption": "Stay in touch.",
+   "narration": "The organiser emails everyone who came, with the slides attached, and sees how many people opened them.",
+   "audio": [
+    149.57,
+    157.2
+   ],
+   "frame": "frames/w-campaign-pdf.png"
+  },
+  {
+   "id": "a19",
+   "kind": "desktop",
+   "caption": "Know what worked.",
+   "narration": "And they can see what worked: who came, when they arrived, and how people rated each session, all for this one event.",
+   "audio": [
+    157.2,
+    166.25
+   ],
+   "frame": "frames/w-feedback-results.png"
+  },
+  {
+   "id": "a20",
+   "kind": "desktop",
+   "caption": "One home for every gathering.",
+   "narration": "Then the next event is already on their Brand Home. Chidinma follows Lumen Collective, so she hears about it first.",
+   "audio": [
+    166.25,
+    175.16
+   ],
+   "frame": "frames/w-brand-follow.png"
+  },
+  {
+   "id": "a21",
+   "kind": "end",
+   "caption": "",
+   "narration": "Orkora. From the first link to the next event. Free events are always free. Start at orkora dot events.",
+   "audio": [
+    175.16,
+    184.61
+   ],
+   "card": {
+    "title": "Orkora",
+    "subtitle": "From the first link to the next event.",
+    "line": "Free events are always free.  orkora.events"
+   }
+  }
+ ]
+}

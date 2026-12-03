@@ -124,7 +124,8 @@ export const PLATFORM_FEE_FLAT_BY_CURRENCY: Record<string, number> = (() => {
     const m = /^PLATFORM_FEE_FLAT_([A-Z]{3})$/.exec(key);
     if (!m || value === undefined || value.trim() === '') continue;
     const n = Number(value);
-    if (Number.isFinite(n)) map[m[1]] = Math.trunc(n);
+    const code = m[1];
+    if (code !== undefined && Number.isFinite(n)) map[code] = Math.trunc(n);
   }
   return map;
 })();

@@ -1,0 +1,31 @@
+ORKORA WALK-THROUGH NARRATION
+Voice: Text to Speech V2, engine ElevenLabs, voice Cillian.
+Video A: generate ONE clip per numbered line, in order A01 to A21.
+Video B: generate the whole short script as ONE clip (it flows as one sentence). I split it into scenes.
+Paste only the text after the dash. Do not paste the A01 or B01 label.
+
+VIDEO A: EXTENDED (21 lines)
+A01 - Every gathering is a story. People find out about it, decide to come, show up, take part, and carry something home. Orkora is built around that whole story, not just the ticket.
+A02 - Meet Chidinma. She is a designer in Lagos, and a friend has just sent her a link to the Lagos Creators Summit.
+A03 - The page does the selling. Who is speaking, how the day runs, what is included. It reads like a magazine, because the organiser built it in minutes with Story Mode.
+A04 - Chidinma picks a ticket, adds her name and email, and answers the two questions the organiser cares about. No account to create, no app to install.
+A05 - Her ticket arrives straight away, on her phone and in her inbox, with a QR code for the door.
+A06 - And a card she can share. Her friends see it, and some of them register too. That is how one guest becomes five.
+A07 - Behind the scenes, the organiser sees every sign-up as it happens, with the answers people gave, ready to export.
+A08 - Saturday morning.
+A09 - At the door, a volunteer scans her code with an ordinary phone. Green tick. She is in. No printed lists, no queue.
+A10 - Inside, her ticket opens the live room. No login, no download. The programme, the conversation and the stage, all on her phone.
+A11 - The host asks the room a question. Four hundred phones answer, and the results appear on screen as people vote.
+A12 - Chidinma has a question she would never ask into a microphone. She types it, ticks anonymous, and others upvote it to the top.
+A13 - The host sees the best questions rise, picks which ones go on screen, and keeps the chat friendly.
+A14 - When the speaker mentions her slides, the host pushes the link to every phone in the room at once.
+A15 - The lights go down. But the conversation does not have to.
+A16 - Before she leaves, Chidinma rates the day. The organiser gets honest feedback from the whole room, not just the loudest voices.
+A17 - The next week, the talks are waiting for her on demand, so the people who could not make it still get the day.
+A18 - The organiser emails everyone who came, with the slides attached, and sees how many people opened them.
+A19 - And they can see what worked: who came, when they arrived, and how people rated each session, all for this one event.
+A20 - Then the next event is already on their Brand Home. Chidinma follows Lumen Collective, so she hears about it first.
+A21 - Orkora. From the first link to the next event. Free events are always free. Start at orkora dot events.
+
+VIDEO B: SHORT (one clip, paste this whole paragraph)
+Your event deserves more than a form and a spreadsheet. Guests register in a minute, get their ticket instantly, and walk straight in with one scan. Inside, their ticket opens the live room. They vote, ask questions, even anonymously, and get your slides on their phone the moment you share them. Afterwards, they watch the talks again, and follow you for the next one. Orkora. Every gathering, beginning to end. Free events are always free.

@@ -209,6 +209,7 @@ describe('AuthController.signup non-enumeration', () => {
 
     expect(signupRequest).toHaveBeenCalledWith(
       expect.objectContaining({ email: '  A@Example.com  ' }),
+      expect.any(Object),
     );
   });
 });

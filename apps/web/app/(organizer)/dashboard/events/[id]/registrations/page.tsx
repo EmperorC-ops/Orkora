@@ -12,7 +12,16 @@ interface RegistrationRow {
   status: string;
   isVip?: boolean;
   createdAt: string;
-  user: { id: string; fullName: string; email: string; avatarUrl?: string | null };
+  // 'door' for guests registered in person by staff, 'online' otherwise.
+  source?: 'online' | 'door';
+  doorLocation?: string | null;
+  user: {
+    id: string;
+    fullName: string;
+    email: string;
+    phone?: string | null;
+    avatarUrl?: string | null;
+  };
   tickets: Array<{
     id: string;
     code: string;
@@ -327,7 +336,9 @@ export default function OrganizerRegistrationsPage() {
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] text-ink-muted">{r.user.email}</div>
+                        <div className="text-[11px] text-ink-muted">
+                          {[r.user.email, r.user.phone, r.doorLocation].filter(Boolean).join(' · ')}
+                        </div>
                       </div>
                     </div>
                   </td>
@@ -404,6 +415,9 @@ function exportRegistrationsCsv(
   const header = [
     'Name',
     'Email',
+    'Phone',
+    'Source',
+    'Site',
     'Status',
     'VIP',
     'Tier',
@@ -417,6 +431,9 @@ function exportRegistrationsCsv(
     const cells = [
       r.user.fullName,
       r.user.email,
+      r.user.phone ?? '',
+      r.source === 'door' ? 'Door' : 'Online',
+      r.doorLocation ?? '',
       r.status,
       r.isVip ? 'Yes' : 'No',
       tier,

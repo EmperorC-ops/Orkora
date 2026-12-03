@@ -4,6 +4,8 @@ import { BadRequestException, ForbiddenException, NotFoundException } from '@nes
 import { CampaignsService } from './campaigns.service';
 import { AudienceMaterialiser } from './audience.materialiser';
 import { PrismaService } from '../../database/prisma/prisma.service';
+import { OutboundGuardService } from '../../common/outbound/outbound-guard.service';
+import { MemoryRateCounter } from '../../common/outbound/rate-counter';
 import { markdownToHtml, applyTokens, applyTokensText, renderPreheader } from './markdown';
 import { createHmac } from 'crypto';
 
@@ -96,6 +98,10 @@ describe('CampaignsService.unsubscribe', () => {
         { provide: PrismaService, useValue: prisma },
         { provide: ConfigService, useValue: makeCfg() },
         { provide: AudienceMaterialiser, useValue: {} },
+        {
+          provide: OutboundGuardService,
+          useValue: OutboundGuardService.withCounter(makeCfg() as never, new MemoryRateCounter()),
+        },
       ],
     }).compile();
     service = mod.get(CampaignsService);
@@ -184,6 +190,10 @@ describe('CampaignsService.sendNow daily cap', () => {
         { provide: PrismaService, useValue: prisma },
         { provide: ConfigService, useValue: makeCfg({ CAMPAIGNS_DAILY_CAP_PER_ORG: '100', POSTMARK_TOKEN: 'x' }) },
         { provide: AudienceMaterialiser, useValue: audiences },
+        {
+          provide: OutboundGuardService,
+          useValue: OutboundGuardService.withCounter(makeCfg() as never, new MemoryRateCounter()),
+        },
       ],
     }).compile();
     service = mod.get(CampaignsService);
@@ -234,6 +244,10 @@ describe('CampaignsService.sendNow daily cap', () => {
         { provide: PrismaService, useValue: prisma },
         { provide: ConfigService, useValue: cfg },
         { provide: AudienceMaterialiser, useValue: audiences },
+        {
+          provide: OutboundGuardService,
+          useValue: OutboundGuardService.withCounter(makeCfg() as never, new MemoryRateCounter()),
+        },
       ],
     }).compile();
     const svc = mod.get(CampaignsService);
@@ -269,6 +283,10 @@ describe('CampaignsService.patch', () => {
         { provide: PrismaService, useValue: prisma },
         { provide: ConfigService, useValue: makeCfg() },
         { provide: AudienceMaterialiser, useValue: { materialise: jest.fn() } },
+        {
+          provide: OutboundGuardService,
+          useValue: OutboundGuardService.withCounter(makeCfg() as never, new MemoryRateCounter()),
+        },
       ],
     }).compile();
     return { svc: mod.get(CampaignsService), prisma };
@@ -409,6 +427,10 @@ describe('CampaignsService.testSend personalisation', () => {
           }),
         },
         { provide: AudienceMaterialiser, useValue: { materialise: jest.fn() } },
+        {
+          provide: OutboundGuardService,
+          useValue: OutboundGuardService.withCounter(makeCfg() as never, new MemoryRateCounter()),
+        },
       ],
     }).compile();
     const fetchMock = jest.fn().mockResolvedValue({

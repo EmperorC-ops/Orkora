@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { Route } from 'next';
 import { remainingSeats, ticketingState } from '@/lib/events';
 import StoryTicketsBar from './StoryTicketsBar';
 import StoryAnalytics from './StoryAnalytics';
@@ -38,7 +39,7 @@ export default function StoryRenderer({ event }: { event: StoryEvent }) {
             </span>
           ) : (
             <Link
-              href={registerHref}
+              href={registerHref as Route}
               className="ml-auto rounded-full px-4 py-1.5 text-xs font-semibold text-white"
               style={{ backgroundColor: color }}
             >

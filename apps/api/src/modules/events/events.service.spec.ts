@@ -79,7 +79,7 @@ describe('EventsService.findById location gating', () => {
     expect(res.venueAddress).toBe('1 Water Corporation Rd');
     // The join link is ticket-only, so it is withheld even with the gate off.
     expect(res.joinUrl).toBeNull();
-    expect(res.sessions[0].streamUrl).toBe('https://stream.example/1');
+    expect(res.sessions[0]!.streamUrl).toBe('https://stream.example/1');
     expect(res.city).toBe('Lagos');
   });
 
@@ -91,7 +91,7 @@ describe('EventsService.findById location gating', () => {
     expect(res.venueName).toBeNull();
     expect(res.venueAddress).toBeNull();
     expect(res.joinUrl).toBeNull();
-    expect(res.sessions[0].streamUrl).toBeNull();
+    expect(res.sessions[0]!.streamUrl).toBeNull();
     // City is never gated, and the flag itself stays so the UI can show a note.
     expect(res.city).toBe('Lagos');
     expect(res.locationOnTicketOnly).toBe(true);

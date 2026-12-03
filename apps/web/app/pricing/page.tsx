@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import type { Route } from 'next';
 import {
   ArrowLeft,
   ArrowRight,
@@ -237,7 +238,7 @@ function PlanCard({ tier }: { tier: PricingTier }) {
 
       <div className="mt-8">
         <Link
-          href={tier.cta.href}
+          href={tier.cta.href as Route}
           className={`inline-flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold transition ${
             highlighted
               ? 'bg-brand-gradient text-white shadow-glow hover:opacity-95'

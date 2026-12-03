@@ -89,6 +89,10 @@ function makeHarness(order: ReturnType<typeof makeOrder>) {
     signer as unknown as never,
     audit as unknown as AuditService,
     {} as never,
+    {
+      assertReadyForProvider: jest.fn().mockResolvedValue(undefined),
+      getReadyAccountRef: jest.fn().mockResolvedValue(null),
+    } as never,
   );
   return { svc, prisma, audit, notifications, parseAndVerifyWebhook };
 }

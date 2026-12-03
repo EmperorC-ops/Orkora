@@ -71,6 +71,8 @@ interface PublicEvent {
   venueName?: string | null;
   venueAddress?: string | null;
   locationOnTicketOnly?: boolean;
+  // 'door_only': guests are registered in person at the venue, never online.
+  registrationMode?: 'open' | 'door_only';
   status: 'draft' | 'published' | 'live' | 'ended' | 'archived';
   storyBlocks?: StoryBlock[];
   storyTemplate?: string;
@@ -118,7 +120,7 @@ export async function generateMetadata({
   // Falls back to the raw banner only if the event did not resolve.
   const ogImage = event
     ? `/og/event/${encodeURIComponent(params.code)}?format=og`
-    : event?.bannerUrl;
+    : undefined;
   return {
     title: event?.title ?? 'Event',
     description: event?.description ?? undefined,
@@ -314,6 +316,8 @@ export default async function PublicEventPage({
   // tier's sales have ended, nothing on the page offers registration.
   const ticketing = ticketingState(event.tiers);
   const salesClosed = ticketing.state === 'closed';
+  // Door-only events never offer online registration: staff register guests at the entrance.
+  const doorOnly = event.registrationMode === 'door_only';
   // Every event has a live second screen (chat, polls, Q&A) attendees follow
   // from their phones, so surface it for all kinds, not just online ones. Ticket
   // holders enter straight from their ticket link; others hit the sign-in gate.
@@ -394,7 +398,11 @@ export default async function PublicEventPage({
           ) : null}
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            {salesClosed ? (
+            {doorOnly ? (
+              <span className="rounded-full bg-white/15 px-6 py-2.5 text-sm font-bold text-white backdrop-blur">
+                Register in person at the venue
+              </span>
+            ) : salesClosed ? (
               <span className="rounded-full bg-white/15 px-6 py-2.5 text-sm font-bold text-white backdrop-blur">
                 Registration closed
               </span>
@@ -406,12 +414,12 @@ export default async function PublicEventPage({
                 {ctaLabel}
               </Link>
             )}
-            {fromLabel && (
+            {fromLabel && !doorOnly && (
               <span className="rounded-full bg-white/15 px-4 py-2 text-sm font-semibold backdrop-blur">
                 {fromLabel}
               </span>
             )}
-            {seatsLeft !== null && seatsLeft > 0 && (
+            {!doorOnly && seatsLeft !== null && seatsLeft > 0 && (
               <span className="rounded-full bg-amber-400/25 px-4 py-2 text-sm font-semibold text-amber-50 backdrop-blur">
                 {seatsLeft} {seatsLeft === 1 ? 'ticket' : 'tickets'} left
               </span>
@@ -534,7 +542,7 @@ export default async function PublicEventPage({
           </section>
         )}
 
-        {salesClosed && (
+        {salesClosed && !doorOnly && (
           <section id="tickets">
             <h2 className="mb-6 text-2xl font-bold text-ink-primary">Tickets</h2>
             <div className="surface-card">
@@ -546,7 +554,7 @@ export default async function PublicEventPage({
           </section>
         )}
 
-        {!salesClosed && ticketing.onSale.length > 0 && (
+        {!salesClosed && !doorOnly && ticketing.onSale.length > 0 && (
           <section id="tickets">
             <h2 className="mb-6 text-2xl font-bold text-ink-primary">Tickets</h2>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

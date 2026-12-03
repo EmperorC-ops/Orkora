@@ -102,11 +102,14 @@ describe('AuthService.login email verification gate', () => {
 
     await expect(svc.login({ email: 'buyer@example.com', password: PASSWORD })).rejects.toThrow();
 
-    expect(otp.send).toHaveBeenCalledWith({
-      channel: 'email',
-      destination: 'buyer@example.com',
-      purpose: 'signup',
-    });
+    expect(otp.send).toHaveBeenCalledWith(
+      {
+        channel: 'email',
+        destination: 'buyer@example.com',
+        purpose: 'signup',
+      },
+      expect.any(Object),
+    );
   });
 
   it('clears the lockout ledger before the gate, so a correct password never locks out', async () => {

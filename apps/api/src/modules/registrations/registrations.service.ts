@@ -31,6 +31,7 @@ import {
   PAYMENT_METHODS,
 } from './dto/registration.dto';
 import { TicketSigner } from './ticket-signer';
+import { visibleEmail } from '../../common/door-registration';
 
 const TICKET_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const TICKET_CODE_LENGTH = 10;
@@ -237,6 +238,11 @@ export class RegistrationsService {
     }
     if (event.endAt <= new Date()) {
       throw new BadRequestException('Event has already ended');
+    }
+
+    // Door-only events register guests in person (DoorRegistrationsService).
+    if (event.registrationMode === 'door_only') {
+      throw new BadRequestException('Registration for this event happens in person at the venue.');
     }
 
     // Validate custom registration answers against the event's questions, and
@@ -715,6 +721,11 @@ export class RegistrationsService {
       throw new BadRequestException('Event has already ended');
     }
 
+    // Door-only events register guests in person (DoorRegistrationsService).
+    if (event.registrationMode === 'door_only') {
+      throw new BadRequestException('Registration for this event happens in person at the venue.');
+    }
+
     // VIP express always issues a free ticket. Pick the first free, on-sale
     // tier by display order.
     const now = new Date();
@@ -1164,6 +1175,8 @@ export class RegistrationsService {
       where: {
         eventId: event.id,
         status: 'confirmed',
+        // Door guests were never emailed a ticket, so a resend skips them.
+        source: 'online',
         ...(since ? { createdAt: { gte: since } } : {}),
       },
       include: {
@@ -1414,15 +1427,18 @@ export class RegistrationsService {
             r.user.fullName,
             r.user.email,
           ),
-          email: r.user.email,
+          email: visibleEmail(r.user.email),
+          phone: r.user.phone ?? null,
           avatarUrl: r.user.avatarUrl,
         },
+        source: r.source,
+        doorLocation: r.doorLocation ?? null,
         event: r.event,
         tickets: r.tickets.map((t) => ({
           id: t.id,
           code: t.code,
           holderName: t.holderName,
-          holderEmail: t.holderEmail,
+          holderEmail: visibleEmail(t.holderEmail),
           status: t.status,
           tier: { id: t.tierId, name: t.tier.name },
         })),
@@ -1571,7 +1587,7 @@ export class RegistrationsService {
           r.full_name,
           r.email,
         ),
-        email: r.email,
+        email: visibleEmail(r.email),
         avatarUrl: r.avatar_url,
         eventsAttended: Number(r.events_attended),
         ticketCount: Number(r.ticket_count),
@@ -1646,6 +1662,7 @@ export class RegistrationsService {
     const displayUser = {
       ...user,
       fullName: this.displayAttendeeName(holderName, user.fullName, user.email),
+      email: visibleEmail(user.email),
     };
 
     return {
@@ -1726,6 +1743,10 @@ export class RegistrationsService {
       status: r.status,
       isVip: r.isVip,
       createdAt: r.createdAt,
+      // Where the guest came from: 'online' or 'door', and for door guests the
+      // location they were registered at.
+      source: r.source,
+      doorLocation: r.doorLocation ?? null,
       user: {
         id: r.user.id,
         fullName: this.displayAttendeeName(
@@ -1733,14 +1754,16 @@ export class RegistrationsService {
           r.user.fullName,
           r.user.email,
         ),
-        email: r.user.email,
+        // Door guests who gave no email carry a placeholder address; show blank.
+        email: visibleEmail(r.user.email),
+        phone: r.user.phone ?? null,
         avatarUrl: r.user.avatarUrl,
       },
       tickets: r.tickets.map((t) => ({
         id: t.id,
         code: t.code,
         holderName: t.holderName,
-        holderEmail: t.holderEmail,
+        holderEmail: visibleEmail(t.holderEmail),
         status: t.status,
         tier: { id: t.tierId, name: t.tier.name },
       })),

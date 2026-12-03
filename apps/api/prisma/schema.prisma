@@ -229,6 +229,11 @@ model Event {
   storyPublishedAt DateTime? @map("story_published_at") @db.Timestamptz
   registrationFields Json    @default("[]") @map("registration_fields")
   registrationIntroHidden Boolean @default(false) @map("registration_intro_hidden")
+  // Door registration (migration 0032). 'open' is normal public registration;
+  // 'door_only' refuses public and VIP registration so staff register guests in
+  // person. doorLocations is the list of sites the door screen offers.
+  registrationMode String  @default("open") @map("registration_mode")
+  doorLocations   Json     @default("[]") @map("door_locations")
   vipToken        String?  @unique @map("vip_token")
   // Platform fee in effect when this event was created, captured once so the fee
   // is grandfathered per the Terms of Service. Structure is 3% (bps) plus a flat
@@ -370,6 +375,14 @@ model Registration {
   status        String   @default("pending")
   formResponses Json     @default("{}") @map("form_responses")
   isVip         Boolean  @default(false) @map("is_vip")
+  // Door registration (migration 0032). 'online' or 'door'; door guests carry
+  // the location, the staff member, a normalised phone (duplicate guard, unique
+  // per event) and a client request id (makes a retry a no-op).
+  source        String   @default("online")
+  doorLocation  String?  @map("door_location")
+  registeredById String? @map("registered_by_id") @db.Uuid
+  doorPhoneKey  String?  @map("door_phone_key")
+  doorRequestId String?  @map("door_request_id") @db.Uuid
   createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz
 
   event   Event    @relation(fields: [eventId], references: [id])
@@ -378,6 +391,9 @@ model Registration {
   orders  Order[]
 
   @@unique([eventId, userId])
+  @@unique([eventId, doorPhoneKey], map: "registrations_event_door_phone_key")
+  @@unique([eventId, doorRequestId], map: "registrations_event_door_request_key")
+  @@index([eventId, source, doorLocation], map: "registrations_event_source_idx")
   @@map("registrations")
 }
 
