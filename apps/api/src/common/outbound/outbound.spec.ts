@@ -233,11 +233,18 @@ describe('InvitesService caps', () => {
     expect(prisma.invitation.deleteMany).toHaveBeenCalledTimes(3);
   });
 
-  it('caps one organization at 30 invites a day', async () => {
+  it('caps one organization at 50 invites a day', async () => {
     const { svc, notifications } = build();
-    for (let i = 0; i < 30; i++) await svc.create(invite(`p${i}@y.co`, `u-${i}`));
+    for (let i = 0; i < 50; i++) await svc.create(invite(`p${i}@y.co`, `u-${i}`));
     await expect(svc.create(invite('p99@y.co', 'u-99'))).rejects.toThrow(/limit/);
-    expect(notifications.sendInviteEmail).toHaveBeenCalledTimes(30);
+    expect(notifications.sendInviteEmail).toHaveBeenCalledTimes(50);
+  });
+
+  it('caps one inviter at 50 invites a day', async () => {
+    const { svc, notifications } = build();
+    for (let i = 0; i < 50; i++) await svc.create(invite(`q${i}@y.co`, 'u-1'));
+    await expect(svc.create(invite('q99@y.co', 'u-1'))).rejects.toThrow(/limit/);
+    expect(notifications.sendInviteEmail).toHaveBeenCalledTimes(50);
   });
 
   it('refuses an address list', async () => {

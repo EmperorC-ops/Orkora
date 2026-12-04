@@ -21,7 +21,7 @@ The threat: anyone on the internet making Orkora send email or SMS to addresses 
 | `POST /auth/signup` | Any name; collision notice on every repeat | Name rule, Turnstile, honeypot, signup volume alert, collision notice at most once per address per day (skipped silently, the response never changes) |
 | Free and VIP registration | Any holder name, uncapped emails | Name rule for every holder, 120 registrations per client network per hour (429; an IPv6 /48 gets 480), at most 5 ticket emails per inbox per hour (skipped, the registration still succeeds), global cap, Turnstile, honeypot |
 | Ticket email template | Event title in subject, `joinUrl` unescaped | Fixed subject, cleaned body text (links, phone numbers and handles removed), no organizer link: "Join online" opens the ticket page, ticket links escaped |
-| Invites | Org name in subject, uncapped | Fixed subject, 30 per organization per day, 30 per inviter per day, 3 per address per day, counted before any write |
+| Invites | Org name in subject, uncapped | Fixed subject, 50 per organization per day, 50 per inviter per day, 3 per address per day, counted before any write |
 | Campaign test send | Any address, any From | Only to verified members of the organization, sender must be verified, 20 per sender per day |
 | Campaign From | Free-form name and address | Always our own address (`EMAIL_FROM_ADDRESS`, default `no-reply@orkora.events`); display name cleaned and shown as "Name via Orkora"; Reply-to must be one plain address |
 | Campaign audience | Every registration, including unpaid pending ones | Confirmed registrations only |
