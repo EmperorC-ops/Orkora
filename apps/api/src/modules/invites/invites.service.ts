@@ -18,8 +18,8 @@ const TTL_DAYS = 14;
 
 // Invite caps (docs/SIGNUP_ABUSE_2026-10.md). A team is a handful of people;
 // these stop a throwaway account using invites to mail a list.
-const INVITES_PER_ORG_PER_DAY = 30;
-const INVITES_PER_USER_PER_DAY = 30;
+const INVITES_PER_ORG_PER_DAY = 50;
+const INVITES_PER_USER_PER_DAY = 50;
 const INVITES_PER_ADDRESS_PER_DAY = 3;
 
 @Injectable()
